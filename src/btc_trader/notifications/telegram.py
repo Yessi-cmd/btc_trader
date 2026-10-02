@@ -1,8 +1,8 @@
 """
 Telegram 通知模块
 """
+import logging
 import requests
-from logger import TradeLogger
 
 
 class TelegramNotifier:
@@ -10,11 +10,11 @@ class TelegramNotifier:
 
     API_URL = "https://api.telegram.org/bot{token}/sendMessage"
 
-    def __init__(self, bot_token: str, chat_id: str):
+    def __init__(self, bot_token: str, chat_id: str, *, enabled: bool = False):
         self.bot_token = bot_token
         self.chat_id = chat_id
-        self.enabled = bool(bot_token and chat_id)
-        self.logger = TradeLogger()
+        self.enabled = enabled and bool(bot_token and chat_id)
+        self.logger = logging.getLogger("btc_trader.notifications")
 
         if self.enabled:
             self.logger.info("Telegram 通知已启用")

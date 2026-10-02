@@ -1,6 +1,6 @@
 import time
 from typing import Optional
-from indicators import TechnicalIndicators
+from .indicators import TechnicalIndicators
 
 
 class TrendStrategy:

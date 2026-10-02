@@ -1,0 +1,21 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "btc-trader"
+version = "0.2.0"
+description = "A modular Binance spot trading bot with a multi-timeframe RSI strategy"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "python-binance==1.0.19",
+    "requests==2.31.0",
+    "python-dotenv==1.0.0",
+]
+
+[project.scripts]
+btc-trader = "btc_trader.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]

@@ -19,6 +19,13 @@ venv/
 # 持仓数据文件
 position.json
 trades/
+data/
+logs/
+.trader.pid
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
 
 # IDE
 .vscode/
